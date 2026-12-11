@@ -47,7 +47,7 @@ h3 { margin: 0 0 .25rem; }
   background: repeating-linear-gradient(-45deg, var(--red) 0 14px, var(--white) 14px 28px, #2d5fa8 28px 42px, var(--white) 42px 56px);
 }
 
-.page { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; min-height: 70vh; }
+.page { max-width: 1280px; margin: 0 auto; padding: 2rem 1.25rem 3rem; min-height: 70vh; }
 .footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .9rem; }
 .footer div + div { margin-top: .25rem; }
 .footer a { color: var(--navy); }
@@ -84,7 +84,7 @@ h3 { margin: 0 0 .25rem; }
 .meta { color: var(--muted); font-size: .95rem; }
 
 /* Forms */
-.panel { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; max-width: 560px; }
+.panel { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; max-width: 560px;margin: 0 auto; }
 .panel.narrow { max-width: 420px; }
 label, fieldset { display: block; margin-bottom: 1.1rem; font-weight: 600; }
 fieldset { border: 0; padding: 0; margin-left: 0; }
