@@ -1,5 +1,5 @@
-// Every call to the Django backend goes through this one function.
-export const API = "http://127.0.0.1:8000/api";
+// Every call to the Django backend goes through this one function, which handles the token and error messages.
+export const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
 
 export async function api(path, { method = "GET", body, token } = {}) {
   const headers = { "Content-Type": "application/json" };
