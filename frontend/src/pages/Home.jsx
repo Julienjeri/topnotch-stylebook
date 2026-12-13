@@ -38,32 +38,50 @@ export default function Home() {
           <Link to="/book" className="btn">Book an appointment</Link>
         </div>
         <div className="hero-photos">
-          <figure>
-            <img
-              src="/barber.jpg"
-              alt="A barber giving a client a haircut"
-              onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }}
-            />
+                     <figure>
+            <a href="#barber-services">
+              <img
+                src="/barber.jpg"
+                alt="A barber giving a client a haircut"
+                onError={(e) => { e.currentTarget.closest("figure").style.display = "none"; }}
+              />
+            </a>
             <figcaption>Barber</figcaption>
           </figure>
-          <figure>
-            <img
-              src="/salon.jpg"
-              alt="A stylist doing a client's hair"
-              onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }}
-            />
+                     <figure>
+            <a href="#salon-services">
+              <img
+                src="/salon.jpg"
+                alt="A stylist doing a client's hair"
+                onError={(e) => { e.currentTarget.closest("figure").style.display = "none"; }}
+              />
+            </a>
             <figcaption>Salon</figcaption>
           </figure>
         </div>
       </section>
 
+            <section className="trust">
+        <div>
+          <strong>Barber and salon</strong>
+          <span>Cuts, braids, beard trims and more</span>
+        </div>
+        <div>
+          <strong>Easy booking</strong>
+          <span>Choose your stylist and a free time</span>
+        </div>
+        <div>
+          <strong>Pay with M-Pesa</strong>
+          <span>Pay from your phone, and your booking is confirmed</span>
+        </div>
+      </section>
       {error && (
         <p className="error">Could not load data. Is the server running? ({error})</p>
       )}
 
       {barberServices.length > 0 && (
         <>
-          <h2>Barber services</h2>
+          <h2 id="barber-services">Barber services</h2>
           <div className="grid">
             {barberServices.map((s) => <ServiceCard key={s.id} s={s} />)}
           </div>
@@ -72,7 +90,7 @@ export default function Home() {
 
       {salonServices.length > 0 && (
         <>
-          <h2>Salon services</h2>
+          <h2 id="salon-services">Salon services</h2>
           <div className="grid">
             {salonServices.map((s) => <ServiceCard key={s.id} s={s} />)}
           </div>
