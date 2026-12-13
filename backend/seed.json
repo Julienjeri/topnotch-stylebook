@@ -1,0 +1,182 @@
+[
+{
+  "model": "bookings.service",
+  "pk": 1,
+  "fields": {
+    "name": "Haircut",
+    "category": "barber",
+    "price": 250,
+    "duration_minutes": 30,
+    "description": "Clean cut with clippers and scissors,finished with a line-up.",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 2,
+  "fields": {
+    "name": "Box braids",
+    "category": "salon",
+    "price": 2500,
+    "duration_minutes": 240,
+    "description": "Medium box braids, hair not included",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 3,
+  "fields": {
+    "name": "Weave installation",
+    "category": "salon",
+    "price": 1500,
+    "duration_minutes": 120,
+    "description": "Weave fitted onto braids or natural hair",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 4,
+  "fields": {
+    "name": "Cornrows",
+    "category": "salon",
+    "price": 800,
+    "duration_minutes": 90,
+    "description": "Neat cornrows in simple styles",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 5,
+  "fields": {
+    "name": "wash and blow-dry",
+    "category": "salon",
+    "price": 600,
+    "duration_minutes": 45,
+    "description": "Shampoo, conditioning treatment and blow-dry",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 6,
+  "fields": {
+    "name": "Manicure",
+    "category": "salon",
+    "price": 500,
+    "duration_minutes": 40,
+    "description": "Nail shaping, cuticle care and polish",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 7,
+  "fields": {
+    "name": "Kids haircut",
+    "category": "barber",
+    "price": 100,
+    "duration_minutes": 25,
+    "description": "Haircut for children under 12",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 8,
+  "fields": {
+    "name": "Beard trim and shape",
+    "category": "barber",
+    "price": 150,
+    "duration_minutes": 20,
+    "description": "Beard trimmed, shaped and edged",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 9,
+  "fields": {
+    "name": "Haircut and beard",
+    "category": "barber",
+    "price": 350,
+    "duration_minutes": 45,
+    "description": "Full haircut with beard trim and shape",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.service",
+  "pk": 10,
+  "fields": {
+    "name": "Test service",
+    "category": "barber",
+    "price": 1,
+    "duration_minutes": 30,
+    "description": "Payment test",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.stylist",
+  "pk": 1,
+  "fields": {
+    "name": "Grace Njeri",
+    "specialty": "salon",
+    "phone": "",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.stylist",
+  "pk": 2,
+  "fields": {
+    "name": "Sharon Wanjiku",
+    "specialty": "salon",
+    "phone": "",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.stylist",
+  "pk": 3,
+  "fields": {
+    "name": "Collins Odhiambo",
+    "specialty": "salon",
+    "phone": "",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.stylist",
+  "pk": 4,
+  "fields": {
+    "name": "Brian Otieno",
+    "specialty": "barber",
+    "phone": "",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.stylist",
+  "pk": 5,
+  "fields": {
+    "name": "Maxwell Mareku",
+    "specialty": "barber",
+    "phone": "",
+    "is_active": true
+  }
+},
+{
+  "model": "bookings.stylist",
+  "pk": 6,
+  "fields": {
+    "name": "Dinah Chebet",
+    "specialty": "both",
+    "phone": "",
+    "is_active": true
+  }
+}
+]
