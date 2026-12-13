@@ -11,6 +11,7 @@ export default function Book() {
 
   const [services, setServices] = useState([]);
   const [stylists, setStylists] = useState([]);
+  const [category, setCategory] = useState("");
   const [form, setForm] = useState({ service: "", stylist: "", date: today(), time: "" });
   const [slots, setSlots] = useState([]);
   const [error, setError] = useState("");
@@ -24,6 +25,9 @@ export default function Book() {
       })
       .catch((e) => setError(e.message));
   }, []);
+
+  // Only services of the chosen category (Barber or Salon)
+  const shownServices = services.filter((s) => !category || s.category === category);
 
   // Only show stylists who do this kind of service (barber or salon)
   const chosenService = services.find((s) => String(s.id) === form.service);
@@ -42,6 +46,10 @@ export default function Book() {
       .catch((e) => setError(e.message));
   }, [form.stylist, form.date]);
 
+  const pickCategory = (c) => {
+    setCategory(c);
+    setForm({ ...form, service: "", stylist: "", time: "" });
+  };
   const changeService = (e) => setForm({ ...form, service: e.target.value, stylist: "", time: "" });
   const changeStylist = (e) => setForm({ ...form, stylist: e.target.value, time: "" });
   const changeDate = (e) => setForm({ ...form, date: e.target.value, time: "" });
@@ -70,10 +78,30 @@ export default function Book() {
     <form className="panel" onSubmit={submit}>
       <h1>Book an appointment</h1>
 
+      <fieldset>
+        <legend>What are you booking?</legend>
+        <div className="slots">
+          <button
+            type="button"
+            className={`slot ${category === "barber" ? "on" : ""}`}
+            onClick={() => pickCategory("barber")}
+          >
+            Barber
+          </button>
+          <button
+            type="button"
+            className={`slot ${category === "salon" ? "on" : ""}`}
+            onClick={() => pickCategory("salon")}
+          >
+            Salon
+          </button>
+        </div>
+      </fieldset>
+
       <label>Service
         <select value={form.service} onChange={changeService} required>
           <option value="">Choose a service</option>
-          {services.map((s) => (
+          {shownServices.map((s) => (
             <option key={s.id} value={s.id}>{s.name} (KES {Number(s.price).toLocaleString()})</option>
           ))}
         </select>
