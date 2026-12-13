@@ -31,10 +31,30 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <h1>Skip the queue. Book your cut or style.</h1>
-        <p>Choose a service, pick your stylist, and take a time that suits you. Pay with M-Pesa.</p>
-        <Link to="/book" className="btn">Book an appointment</Link>
+            <section className="hero">
+        <div className="hero-text">
+          <h1>Skip the queue. Book your cut or style.</h1>
+          <p>Choose a service, pick your stylist, and take a time that suits you. Pay with M-Pesa.</p>
+          <Link to="/book" className="btn">Book an appointment</Link>
+        </div>
+        <div className="hero-photos">
+          <figure>
+            <img
+              src="/barber.jpg"
+              alt="A barber giving a client a haircut"
+              onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }}
+            />
+            <figcaption>Barber</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/salon.jpg"
+              alt="A stylist doing a client's hair"
+              onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }}
+            />
+            <figcaption>Salon</figcaption>
+          </figure>
+        </div>
       </section>
 
       {error && (
