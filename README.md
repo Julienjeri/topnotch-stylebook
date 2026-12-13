@@ -29,7 +29,7 @@ Many barbershops and salons still depend on phone calls and walk-ins. This cause
 - **Backend:** Python, Django, Django REST Framework, token authentication
 - **Database:** MySQL while developing locally, SQLite on the live server
 - **Payments:** Safaricom Daraja API (M-Pesa Express / STK push), sandbox
-- **Hosting:** Netlify (frontend) and PythonAnywhere (backend)
+- **Hosting:** Vercel (frontend) and PythonAnywhere (backend)
 
 ## Project structure
 
