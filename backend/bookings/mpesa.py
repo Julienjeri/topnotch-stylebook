@@ -49,7 +49,7 @@ def stk_push(phone, amount, reference):
         "PhoneNumber": phone,
         "CallBackURL": settings.MPESA_CALLBACK_URL,
         "AccountReference": reference,
-        "TransactionDesc": "BarberBook booking",
+        "TransactionDesc": "TopNotch StyleBook booking",
     }
     res = requests.post(
         f"{_base_url()}/mpesa/stkpush/v1/processrequest",

@@ -184,7 +184,7 @@ class PayView(APIView):
                             status=status.HTTP_400_BAD_REQUEST)
 
         try:
-            result = stk_push(phone, booking.service.price, f"BarberBook-{booking.id}")
+            result = stk_push(phone, booking.service.price, f"TopNotch-{booking.id}")
         except requests.RequestException:
             return Response({"detail": "Could not reach M-Pesa. Try again."},
                             status=status.HTTP_502_BAD_GATEWAY)
