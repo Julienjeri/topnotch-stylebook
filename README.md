@@ -2,7 +2,7 @@
 
 An online appointment booking system for barbershops and salons. Customers book a service with a stylist of their choice, pay with M-Pesa, and staff manage all bookings from one page.
 
-**Live app:** https://topnotch-stylebook.netlify.app/
+**Live app:** https://topnotch-stylebook.vercel.app/
 
 ## The problem
 
