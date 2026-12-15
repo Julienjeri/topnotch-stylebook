@@ -154,3 +154,34 @@ input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 3px 
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .actions { display: flex; gap: .8rem; }
+
+/* ---------- UI polish ---------- */
+
+/* Menu: no default underline, red line on hover and on the current page */
+.topbar nav a { text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+.topbar nav a:hover { color: var(--white); border-bottom-color: var(--red); text-decoration: none; }
+.topbar nav a.active { color: var(--white); border-bottom-color: var(--red); text-decoration: none; }
+
+/* Log out looks like the other menu items */
+.topbar button.link-btn { background: none; border: 0; color: #cfd9e8; text-decoration: none; font: inherit; cursor: pointer; }
+.topbar button.link-btn:hover { color: var(--white); }
+
+/* Main buttons */
+.btn { transition: background .2s, transform .15s; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.slot { transition: border-color .15s, background .15s; }
+.slot:hover:not(:disabled) { border-color: var(--navy); }
+
+/* Cancel button in My bookings */
+.row .link-btn { text-decoration: none; background: var(--white); color: #a3162b; border: 1px solid #e6b8bf; border-radius: 4px; padding: .35rem .8rem; font-weight: 600; }
+.row .link-btn:hover { background: #a3162b; color: var(--white); }
+
+/* Confirm / Complete / Cancel on the Manage page */
+.actions .link-btn { text-decoration: none; background: var(--white); color: var(--navy); border: 1px solid var(--line); border-radius: 4px; padding: .3rem .7rem; font-weight: 600; }
+.actions .link-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.actions .link-btn:last-child { color: #a3162b; }
+.actions .link-btn:last-child:hover { background: #a3162b; color: var(--white); border-color: #a3162b; }
+
+/* Cards lift slightly on hover */
+.card { transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15, 27, 45, .08); }
