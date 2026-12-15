@@ -19,15 +19,20 @@ export default function Home() {
   const barberServices = services.filter((s) => s.category === "barber");
   const salonServices = services.filter((s) => s.category === "salon");
 
-  const ServiceCard = ({ s }) => (
-    <div className="card">
+    const ServiceCard = ({ s }) => (
+    <div className="card service-card">
       <h3>{s.name}</h3>
       <p>{s.description}</p>
-      <p className="meta">
-        KES {Number(s.price).toLocaleString()} &middot; {s.duration_minutes} min
-      </p>
+      <div className="service-foot">
+        <div>
+          <span className="price">KES {Number(s.price).toLocaleString()}</span>
+          <span className="meta"> &middot; {s.duration_minutes} min</span>
+        </div>
+        <Link to="/book" className="btn small">Book</Link>
+      </div>
     </div>
   );
+  
 
   return (
     <>
@@ -97,16 +102,21 @@ export default function Home() {
         </>
       )}
 
-      {stylists.length > 0 && (
+            {stylists.length > 0 && (
         <>
           <h2>Our stylists</h2>
           <div className="grid">
             {stylists.map((st) => (
-              <div className="card" key={st.id}>
-                <h3>{st.name}</h3>
-                <p className="meta">
-                  {st.specialty === "both" ? "Barber and salon" : st.specialty === "barber" ? "Barber" : "Salon"}
-                </p>
+              <div className="card stylist-card" key={st.id}>
+                <div className="avatar">
+                  {st.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                </div>
+                <div>
+                  <h3>{st.name}</h3>
+                  <p className="meta">
+                    {st.specialty === "both" ? "Barber and salon" : st.specialty === "barber" ? "Barber" : "Salon"}
+                  </p>
+                </div>
               </div>
             ))}
           </div>

@@ -88,6 +88,8 @@ export default function MyBookings() {
     setMessage("");
   }
 
+  const paymentLabel = (p) => (p === "unpaid" ? "not paid" : p);
+
   return (
     <>
       <h1>My bookings</h1>
@@ -99,7 +101,7 @@ export default function MyBookings() {
 
       <div className="list">
         {bookings.map((b) => (
-          <div className="row" key={b.id}>
+          <div className={`row row-${b.status}`} key={b.id}>
             <div className="info">
               <strong>{b.service_name}</strong> with {b.stylist_name}
               <div className="meta">
@@ -107,17 +109,23 @@ export default function MyBookings() {
               </div>
             </div>
 
-            <span className={`tag ${b.status}`}>{b.status}</span>
-            <span className={`tag ${b.payment_status === "pending" ? "pending" : b.payment_status}`}>
-              {b.payment_status === "unpaid" ? "not paid" : b.payment_status}
-            </span>
+            <div className="row-side">
+              <div className="tags">
+                <span className={`tag ${b.status}`}>Booking: {b.status}</span>
+                {b.status !== "cancelled" && (
+                  <span className={`tag ${b.payment_status}`}>Payment: {paymentLabel(b.payment_status)}</span>
+                )}
+              </div>
 
-            {b.status !== "cancelled" && b.payment_status !== "paid" && payingId !== b.id && (
-              <button className="btn small" onClick={() => openPay(b.id)}>Pay with M-Pesa</button>
-            )}
-            {(b.status === "pending" || b.status === "confirmed") && b.payment_status !== "paid" && (
-              <button className="link-btn" onClick={() => cancel(b.id)}>Cancel</button>
-            )}
+              <div className="row-actions">
+                {b.status !== "cancelled" && b.payment_status !== "paid" && payingId !== b.id && (
+                  <button className="btn small" onClick={() => openPay(b.id)}>Pay with M-Pesa</button>
+                )}
+                {(b.status === "pending" || b.status === "confirmed") && b.payment_status !== "paid" && (
+                  <button className="link-btn" onClick={() => cancel(b.id)}>Cancel</button>
+                )}
+              </div>
+            </div>
 
             {payingId === b.id && (
               <div className="payform">

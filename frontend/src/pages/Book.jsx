@@ -31,6 +31,7 @@ export default function Book() {
 
   // Only show stylists who do this kind of service (barber or salon)
   const chosenService = services.find((s) => String(s.id) === form.service);
+    const chosenStylist = stylists.find((st) => String(st.id) === form.stylist);
   const availableStylists = stylists.filter(
     (st) => !chosenService || st.specialty === "both" || st.specialty === chosenService.category
   );
@@ -138,6 +139,18 @@ export default function Book() {
         </div>
       </fieldset>
 
+            {chosenService && (
+        <div className="summary">
+          <strong>Your booking</strong>
+          <div>
+            {chosenService.name} &middot; KES {Number(chosenService.price).toLocaleString()} &middot; {chosenService.duration_minutes} min
+          </div>
+          <div className="meta">
+            {chosenStylist ? chosenStylist.name : "No stylist chosen yet"} &middot; {form.date}
+            {form.time ? ` at ${form.time}` : ""}
+          </div>
+        </div>
+      )}
       {error && <p className="error">{error}</p>}
       <button className="btn" disabled={busy}>{busy ? "Booking..." : "Confirm booking"}</button>
     </form>
